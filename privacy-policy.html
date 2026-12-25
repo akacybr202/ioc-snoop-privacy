@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOC Snoop privacy policy</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1d2430; --ink-2: #5c6675; --line: #e3e7ec; --bg: #ffffff; --code: #f2f4f7; --link: #2f6a99; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e2e8f0; --ink-2: #8b95a5; --line: #2a313d; --bg: #12151a; --code: #1b2028; --link: #7eaed4; } }
+  html { background: var(--bg); color: var(--ink); }
+  body { margin: 0 auto; max-width: 42rem; padding: 3rem 1.25rem 4rem; font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.25rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.125rem; margin: 2.25rem 0 0.5rem; }
+  .updated { color: var(--ink-2); margin: 0 0 1.5rem; }
+  ul { padding-left: 1.25rem; } li { margin: 0.35rem 0; }
+  a { color: var(--link); }
+  table { border-collapse: collapse; width: 100%; margin: 0.75rem 0 1rem; }
+  th, td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 500; font-size: 0.875rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>IOC Snoop privacy policy</h1>
+
+<p class="updated">Last updated: 25 December 2026</p>
+
+<p>IOC Snoop is a browser extension for Chrome and Edge, published by AAK. It looks up the reputation of an indicator you select on a web page (an IP address, domain, URL or file hash) and shows the result next to your selection.</p>
+
+<p>In short:</p>
+
+<ul>
+  <li>IOC Snoop has no servers of its own. Nothing is sent to the developer.</li>
+  <li>It reads a page only when you start a lookup.</li>
+  <li>It sends only the one indicator, and only to VirusTotal or AbuseIPDB.</li>
+  <li>There are no analytics, ads or tracking. Your data is not sold or shared with anyone else.</li>
+</ul>
+
+<h2>What the extension reads, and when</h2>
+
+<p>IOC Snoop reads nothing until you start a lookup in one of these ways:</p>
+
+<ul>
+  <li>press its keyboard shortcut;</li>
+  <li>click its toolbar icon;</li>
+  <li>choose <strong>Look up IOC</strong> from the right-click menu;</li>
+  <li>type or paste a value into its card.</li>
+</ul>
+
+<p>At that moment it reads the text you selected in the current tab, including text selected in a text box or code editor. If nothing is selected, it reads the text of the table cell that has focus. If your selection is in a frame from another site that you have allowed (see below), it reads it there.</p>
+
+<p>It extracts a single indicator from that text and ignores the rest. Password fields are never read.</p>
+
+<h2>What is sent, and to whom</h2>
+
+<p>The indicator goes to one or both of these services:</p>
+
+<table>
+  <thead><tr><th>Indicator</th><th>Sent to</th></tr></thead>
+  <tbody>
+    <tr><td>IP address</td><td>AbuseIPDB, and VirusTotal unless you turn that off in settings</td></tr>
+    <tr><td>Domain, URL, MD5, SHA1 or SHA256 hash</td><td>VirusTotal</td></tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>URLs</strong> are sent exactly as you selected them: the full address, including the path, any query string, anything after a # sign, and any user name or password written into it. IOC Snoop doesn't remove any of these parts. They can hold passwords, tokens or email addresses, so check a URL before you look it up.</li>
+  <li><strong>Email addresses.</strong> When you select an email address, only its domain is sent.</li>
+  <li><strong>Private and internal values are never sent.</strong> These are:
+    <ul>
+      <li>IP addresses in private, loopback, link-local, shared, documentation, multicast and other reserved ranges;</li>
+      <li>host names with no dot, such as <code>intranet</code> or <code>localhost</code>;</li>
+      <li>host names ending in <code>.local</code>, <code>.internal</code>, <code>.lan</code>, <code>.corp</code>, <code>.home</code>, <code>.intranet</code>, <code>.localdomain</code>, <code>.localhost</code>, <code>.test</code>, <code>.invalid</code>, <code>.example</code> or <code>.home.arpa</code>.</li>
+    </ul>
+  </li>
+  <li>An internal name under a public domain, such as <code>intranet.yourcompany.com</code>, looks like any other domain, so it is sent.</li>
+  <li><strong>Unknown URLs</strong> are never submitted to VirusTotal for scanning. Submitting would make them public on VirusTotal.</li>
+  <li><strong>Test keys.</strong> Clicking <strong>Test keys</strong> in settings checks each key you entered by looking up <code>8.8.8.8</code>, a public DNS server address.</li>
+</ul>
+
+<p>Each request carries your API key for that service. As with any web request, the service also sees the network address the request comes from. The service's own terms and privacy policy cover what it does with the request:</p>
+
+<ul>
+  <li>VirusTotal: <a href="https://cloud.google.com/terms/secops/privacy-notice">cloud.google.com/terms/secops/privacy-notice</a></li>
+  <li>AbuseIPDB: <a href="https://www.abuseipdb.com/privacy">www.abuseipdb.com/privacy</a></li>
+</ul>
+
+<p>Clicking a report link in the card opens that service's website in a new tab, with the indicator in the address.</p>
+
+<h2>What is stored on your device</h2>
+
+<p><strong>Your API keys</strong> are kept in the browser's local extension storage on this device.</p>
+
+<ul>
+  <li>They are not synced to other devices.</li>
+  <li>Each key is sent only to the service it belongs to, in a request header.</li>
+  <li>To remove a key, clear its field in settings and click <strong>Save</strong>, or remove the extension.</li>
+</ul>
+
+<p><strong>Your settings</strong> are kept in the same storage. There is one setting today: whether to also check IP addresses on VirusTotal.</p>
+
+<p><strong>Recent lookups</strong>, meaning each indicator and its result, are cached in the browser's session storage. A repeat lookup then doesn't use your quota.</p>
+
+<ul>
+  <li>A result is kept for up to 30 minutes, or 10 minutes when the service had no record. Errors are not kept.</li>
+  <li>The cache holds at most 300 entries.</li>
+  <li>It is cleared when the browser closes, and when the extension is updated or turned off.</li>
+</ul>
+
+<p><strong>Sites you allow for embedded frames.</strong> Some web consoles show content in a frame from another site. When your selection is in one, the extension asks your permission to read that site's frames.</p>
+
+<ul>
+  <li>While it asks, the extension keeps that site's address in session storage.</li>
+  <li>If you allow it, the browser records the permission.</li>
+  <li>The permission is used only to read your selection in those frames, and only when you start a lookup.</li>
+  <li>The settings page lists each allowed site with a <strong>Remove</strong> button.</li>
+</ul>
+
+<h2>What the extension does not do</h2>
+
+<ul>
+  <li>It does not collect, transmit or store your browsing history.</li>
+  <li>It does not send any data to the developer.</li>
+  <li>It does not use analytics, advertising or tracking of any kind.</li>
+  <li>It does not sell, transfer or share your data with anyone other than the two services above, and only to perform the lookup you asked for.</li>
+  <li>It does not use your data for any purpose unrelated to looking up the indicator, including creditworthiness or lending.</li>
+</ul>
+
+<p>The use of information received by IOC Snoop adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>Children</h2>
+
+<p>IOC Snoop is a tool for security work and is not directed at children.</p>
+
+<h2>Changes</h2>
+
+<p>Any change to this policy will be posted on this page with a new "Last updated" date.</p>
+
+<h2>Contact</h2>
+
+<p>Questions about this policy: <a href="mailto:akacybr02@gmail.com">akacybr02@gmail.com</a></p>
+</main>
+</body>
+</html>
